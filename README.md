@@ -1,4 +1,4 @@
-# Erdős Problem #860 — exact values of h(n) for all n ≤ 89, with SAT/DRAT certificates
+# Erdős Problem #860 — exact values of h(n) for all n ≤ 97, with SAT/DRAT certificates
 
 **Problem (Erdős #860, primes version of Erdős–Pomerance).** Let p_i be the i-th prime. h(n) is the least L such that
 for every m ≥ 1 the open interval (m, m+L) contains distinct integers a_1,…,a_{π(n)} with p_i | a_i.
@@ -33,6 +33,7 @@ h(n) only changes when n is prime.
 | 79 | 178 | 147 **(>)** | 2.253 | {59, 61, 67, 71, 73, 79} |
 | 83 | 184 | 159 **(>)** | 2.217 | {61, 67, 71, 73, 79, 83} |
 | 89 | 184 | 167 **(>)** | 2.067 | {61, 67, 71, 73, 79, 83, 89} |
+| 97 | 202 | 179 **(>)** | 2.082 | {67, 71, 73, 79, 83, 89, 97} |
 
 * For every prime n ≤ 53 and also n = 61, 71, 73, h(n) = 2·p_{k−1}+1, i.e. the elementary two-prime lower bound is sharp
   (p_{k−1} = previous prime). This extends the previously published exact range n ≤ 29
@@ -40,7 +41,7 @@ h(n) only changes when n is prime.
 * **The elementary bound first fails at n = 59:** h(59) = 112 > 107. The obstruction is a 6-prime Hall set
   {37,41,43,47,53,59} with only 5 multiples in a window of 110 integers: three pairs (p, p+6), with
   43·47·59 | m+31, 37·41·53 | m+37, 37·43 | m+74, 41·47 | m+78, 53·59 | m+90 (m = 5322948168).
-* After that, h(n) moves well above 2n: h(79) = 178, h(83) = h(89) = 184, and (certified lower bounds)
+* After that, h(n) moves well above 2n: h(79) = 178, h(83) = h(89) = 184, h(97) = 202, and (certified lower bounds)
   h(113) ≥ 292 ≈ 2.58·n — consistent with the Erdős–Selfridge result h(n) ≥ (3−ε)n infinitely often, now visible at
   small n. The obstructions found are all sets of 6–7 large primes in arithmetic-like clusters whose multiples are
   forced (by CRT) to coincide.
@@ -50,7 +51,7 @@ h(n) only changes when n is prime.
 
 | n | h(n) | ratio | Hall set |
 |---|---|---|---|
-| 97 | ≥ 202 | 2.082 | {67, 71, 73, 79, 83, 89, 97} |
+| 101 | ≥ 214 | 2.119 | {71, 73, 79, 83, 89, 97, 101} |
 | 113 | ≥ 292 | 2.584 | {97, 101, 103, 107, 109, 113} |
 | 131 | ≥ 310 | 2.366 | {103, 107, 109, 113, 127, 131} |
 
@@ -75,9 +76,9 @@ every value with the independent checker.
 
 Monotonicity: if L works then L+1 works (the interval only grows), so the two facts pin h(n) exactly.
 
-**Proofs not included.** The DRAT proofs for n = 73, 79, 83 and 89 are 0.17 to 0.72 GB uncompressed and are not in
+**Proofs not included.** The DRAT proofs for n = 73, 79, 83, 89 and 97 are 0.17 to 1.06 GB uncompressed and are not in
 this repository. Their witnesses are in `records/`; `certify.py` regenerates each CNF, solves it with CaDiCaL 1.9.5,
-writes the proof and checks it with drat-trim (about 3 min for n = 73 and 25 min for n = 89 on one core). Copy the
+writes the proof and checks it with drat-trim (about 3 min for n = 73, 25 min for n = 89 and 32 min for n = 97 on one core). Copy the
 resulting `cert/upper_n_W.drat.gz` files into `proofs/` before running `check_all.py` without a limit.
 
 ## Independent review
@@ -88,8 +89,8 @@ and re-solved every SAT/UNSAT case up to n = 73 with its own encodings (sorting 
 solvers (Glucose 4, MiniSat 2.2). All values agree. The reviewer also proved the totalizer encoding sound and complete.
 
 **Second independent check (`independent_check860.py`, written by another Claude session).** It rebuilds every m by CRT
-from the offsets and recounts the multiples on the integers for all 27 lower-bound witnesses (`log_independent_lower.txt`).
-For every prime n ≤ 89 it writes its own CNF with pysat's k-totalizer and solves both windows with Glucose 4 or
+from the offsets and recounts the multiples on the integers for all 29 lower-bound witnesses (`log_independent_lower.txt`).
+For every prime n ≤ 97 it writes its own CNF with pysat's k-totalizer and solves both windows with Glucose 4 or
 MapleChrono (not CaDiCaL): W = h−1 is UNSAT and W = h−2 is SAT in every case (`log_independent_upper.txt`).
 
 ## Reproduce
@@ -97,7 +98,7 @@ MapleChrono (not CaDiCaL): W = h−1 is UNSAT and W = h−2 is SAT in every case
 ```
 pip install python-sat sympy
 gcc -O2 -o drat-trim drat-trim.c      # source: https://github.com/marijnheule/drat-trim
-python3 certify.py 73:143 79:178 83:184 89:184   # regenerates the four large proofs (see below), into cert/
+python3 certify.py 73:143 79:178 83:184 89:184 97:202   # regenerates the five large proofs (see below), into cert/
 python3 check_all.py 71               # re-checks every record and every proof included here
 python3 certify.py 59:112 79:178      # regenerates witness check + CNF + DRAT proof + drat-trim
 python3 verify860.py lower 59 110 '{"37":36,"41":36,"43":30,"47":30,"53":36,"59":30}'

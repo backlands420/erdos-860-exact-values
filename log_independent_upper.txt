@@ -22,3 +22,4 @@ n=73 h=143: W=142 UNSAT (59.0s), W=141 SAT (0.0s) -> OK
 n=79 h=178: W=177 UNSAT (34.3s), W=176 SAT (32.4s) -> OK
 n=83 h=184: W=183 UNSAT (54.8s), W=182 SAT (39.3s) -> OK
 n=89 h=184: W=183 UNSAT (302.5s), W=182 SAT (240.0s) -> OK
+n=97 h=202: W=201 UNSAT (415.7s), W=200 SAT (261.4s) -> OK

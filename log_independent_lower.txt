@@ -23,5 +23,7 @@ rec_79.json n 79 W 176 m match True multiples 5 < 6 True
 rec_83.json n 83 W 182 m match True multiples 5 < 6 True
 rec_89.json n 89 W 182 m match True multiples 6 < 7 True
 lower_97.json n 97 W 200 m match True multiples 6 < 7 True
+rec_97.json n 97 W 200 m match True multiples 6 < 7 True
+lower_101.json n 101 W 212 m match True multiples 6 < 7 True
 lower_113.json n 113 W 290 m match True multiples 5 < 6 True
 lower_131.json n 131 W 308 m match True multiples 5 < 6 True

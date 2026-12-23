@@ -89,7 +89,7 @@ solvers (Glucose 4, MiniSat 2.2). All values agree. The reviewer also proved the
 
 **Second independent check (`independent_check860.py`, written by another Claude session).** It rebuilds every m by CRT
 from the offsets and recounts the multiples on the integers for all 27 lower-bound witnesses (`log_independent_lower.txt`).
-For every prime n ≤ 71 it writes its own CNF with pysat's k-totalizer and solves both windows with Glucose 4 or
+For every prime n ≤ 89 it writes its own CNF with pysat's k-totalizer and solves both windows with Glucose 4 or
 MapleChrono (not CaDiCaL): W = h−1 is UNSAT and W = h−2 is SAT in every case (`log_independent_upper.txt`).
 
 ## Reproduce

@@ -18,3 +18,7 @@ n=61 h=119: W=118 UNSAT (3.2s), W=117 SAT (0.0s) -> OK
 n=59 h=112: W=111 UNSAT (1.2s), W=110 SAT (0.1s) -> OK
 n=67 h=124: W=123 UNSAT (8.0s), W=122 SAT (0.1s) -> OK
 n=71 h=135: W=134 UNSAT (46.4s), W=133 SAT (5.7s) -> OK
+n=73 h=143: W=142 UNSAT (59.0s), W=141 SAT (0.0s) -> OK
+n=79 h=178: W=177 UNSAT (34.3s), W=176 SAT (32.4s) -> OK
+n=83 h=184: W=183 UNSAT (54.8s), W=182 SAT (39.3s) -> OK
+n=89 h=184: W=183 UNSAT (302.5s), W=182 SAT (240.0s) -> OK
